@@ -48,22 +48,11 @@ ORDER BY user_id;
 
 В [панели Flink](http://localhost:8081) появятся два завершённых задания — запись и чтение.
 
-## Как увидеть файлы Vortex в MinIO
+## Где посмотреть файлы Vortex
 
-После записи выполните в терминале команду
-
-```bash
-./list-vortex.sh
-```
-
-[Скрипт](list-vortex.sh) выводит размер и S3-путь каждого файла данных таблицы `vortex_smoke`. Через S3 API он также читает последние четыре байта каждого объекта и проверяет [сигнатуру Vortex](https://github.com/mai-diploma-kochkozharov/vortex/blob/75f453706dc324025bd3c28aedcda59f3081c84f/vortex-file/src/lib.rs#L135) — `VTXF`.
-
-Пример вывода с сокращёнными именами файлов
-
-```text
-4.4KiB  VTXF  s3://warehouse/paimon/demo4.db/vortex_smoke/bucket-0/data-12a16a44-…-0.vortex
-4.2KiB  VTXF  s3://warehouse/paimon/demo4.db/vortex_smoke/bucket-1/data-5116be97-…-0.vortex
-```
+1. После запуска `smoke.sql` откройте [MinIO Console](http://localhost:9001). Для локального стенда логин и пароль одинаковые — `minioadmin`.
+2. В браузере объектов откройте бакет `warehouse` и перейдите в `paimon → demo4.db → vortex_smoke`.
+3. Откройте `bucket-0` или `bucket-1`. В каждой папке лежит файл вида `data-…-0.vortex` с записями из примера.
 
 ## Как повторить только чтение
 
