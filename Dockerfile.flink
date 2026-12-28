@@ -70,6 +70,11 @@ FROM --platform=$BUILDPLATFORM maven:3.9.9-eclipse-temurin-17 AS paimon-builder
 WORKDIR /build
 COPY paimon/ .
 
+# The Flink integration tests use Lumina, whose JNI artifact is unavailable.
+# Exclude only the test-scoped dependency from the runtime image build.
+RUN sed -zi -E 's|<dependency>\s*<groupId>org\.apache\.paimon</groupId>\s*<artifactId>paimon-lumina</artifactId>\s*<version>[^<]+</version>\s*<scope>test</scope>\s*</dependency>||g' \
+    paimon-flink/paimon-flink-common/pom.xml
+
 COPY --from=vortex-builder /libvortex_jni.so /tmp/libvortex_jni.so
 COPY --from=vortex-builder /native_dir /tmp/native_dir
 RUN NATIVE_DIR=$(cat /tmp/native_dir) \

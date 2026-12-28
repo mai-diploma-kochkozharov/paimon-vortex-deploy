@@ -60,7 +60,7 @@ jars:
 	@ls -lh $(OUT_DIR)/paimon-flink.jar $(OUT_DIR)/vortex-libs/ $(OUT_DIR)/lance-libs/ $(OUT_DIR)/hadoop/
 
 compose-up:
-	docker compose up -d --build
+	docker compose up -d --build --wait --wait-timeout 180
 
 compose-down:
 	docker compose down -v
